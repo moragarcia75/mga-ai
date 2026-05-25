@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MG Agentic AI | Scale Your Business with Autonomous AI Systems</title>
+    <meta name="description" content="Stop missing calls and losing revenue. MG Agentic AI builds autonomous AI systems that capture leads, book calendars, and manage your online reputation 24/7.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2=family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-deep: #0a0e17;
+            --bg-card: #161b2a;
+            --primary: #00f2ff;
+            --primary-dark: #008f96;
+            --accent: #3b82f6;
+            --text-main: #e2e8f0;
+            --text-dim: #94a3b8;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-deep); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- Buttons --- */
+        .btn { display: inline-block; padding: 14px 28px; border-radius: 8px; font-weight: 700; text-decoration: none; cursor: pointer; transition: var(--transition); text-align: center; border: none; }
+        .btn-primary { background-color: var(--primary); color: var(--bg-deep); }
+        .btn-primary:hover { background-color: var(--white); transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0, 242, 255, 0.2); }
+        .btn-secondary { background-color: transparent; color: var(--white); border: 1px solid var(--text-dim); }
+        .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+
+        /* --- Typography & Sections --- */
+        section { padding: 100px 0; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.8rem; margin-bottom: 15px; background: linear-gradient(to right, #fff, #00f2ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .section-title p { color: var(--text-dim); max-width: 700px; margin: 0 auto; font-size: 1.1rem; }
+
+        /* --- Navigation --- */
+        nav { height: 80px; display: flex; align-items: center; position: fixed; top: 0; width: 100%; z-index: 1000; background: rgba(10, 14, 23, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+        nav .container { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--white); text-decoration: none; letter-spacing: -1px; }
+        .logo span { color: var(--primary); }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { color: var(--text-main); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: var(--transition); }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* --- Hero --- */
+        .hero { padding-top: 200px; padding-bottom: 120px; text-align: center; background: radial-gradient(circle at top right, rgba(0, 242, 255, 0.05), transparent); }
+        .hero h1 { font-size: 4.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 25px; }
+        .hero p { font-size: 1.3rem; color: var(--text-dim); max-width: 800px; margin: 0 auto 40px; }
+        .hero-btns { display: flex; justify-content: center; gap: 20px; }
+
+        /* --- Cards --- */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: var(--bg-card); padding: 40px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.05); transition: var(--transition); }
+        .card:hover { transform: translateY(-10px); border-color: var(--primary); }
+        .card i { font-size: 2.5rem; color: var(--primary); margin-bottom: 20px; }
+        .card h3 { font-size: 1.5rem; margin-bottom: 15px; }
+        .card p { color: var(--text-dim); }
+
+        /* --- Additional Growth Section --- */
+        .growth-section { background-color: rgba(255, 255, 255, 0.02); }
+        .growth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .growth-item { display: flex; gap: 20px; align-items: flex-start; }
+        .growth-icon { background: rgba(0, 242, 255, 0.1); padding: 15px; border-radius: 12px; color: var(--primary); }
+
+        /* --- Math Box --- */
+        .math-box { background: linear-gradient(135deg, var(--bg-card) 0%, #1a1f2e 100%); border-radius: 24px; padding: 60px; border: 1px solid var(--accent); display: flex; align-items: center; gap: 50px; }
+        .math-visual .stat { font-size: 3.5rem; font-weight: 800; color: #ff4d4d; display: block; }
+        .math-visual .label { color: var(--text-dim); text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; }
+
+        /* --- Form --- */
+        .contact-wrapper { max-width: 850px; margin: 0 auto; background: var(--bg-card); padding: 50px; border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.05); }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        .full-width { grid-column: span 2; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 0.9rem; color: var(--text-dim); }
+        .form-group input, .form-group select { width: 100%; padding: 14px; background: #0a0e17; border: 1px solid #2d3748; border-radius: 8px; color: var(--white); font-family: inherit; outline: none; transition: var(--transition); }
+        .form-group input:focus { border-color: var(--primary); }
+
+        /* --- Footer --- */
+        footer { padding: 80px 0 40px; border-top: 1px solid rgba(255, 255, 255, 0.05); text-align: center; }
+        .footer-links { margin: 25px 0; display: flex; justify-content: center; gap: 30px; }
+        .footer-links a { color: var(--text-dim); text-decoration: none; font-size: 0.9rem; }
+
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 3rem; }
+            .math-box { flex-direction: column; text-align: center; }
+            .growth-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">MG <span>AGENTIC AI</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#core-three">The Core Three</a></li>
+                <li><a href="#services">Growth Solutions</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#contact" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">Book AI Audit</a>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Stop Missing Calls. <br><span style="color: var(--primary);">Let AI Run Your Front Desk.</span></h1>
+            <p>We build autonomous AI systems for small and midsize businesses that capture leads, book calendars, and manage your online reputation 24/7.</p>
+            <div class="hero-btns">
+                <a href="#contact" class="btn btn-primary">Get Your Free AI Audit</a>
+                <a href="#core-three" class="btn btn-secondary">Explore Solutions</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="core-three">
+        <div class="container">
+            <div class="section-title">
+                <h2>The Core Three Offer Suite</h2>
+                <p>Proprietary automation built to turn your website and phone line into an active revenue generator.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Digital Storefronts</h3>
+                    <p>Turning a static website into an active, 24/7 employee that captures traffic and drives action while you focus on the work.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-comment-dots"></i>
+                    <h3>Conversation AI</h3>
+                    <p>Instantly text back missed calls and chat with web visitors to qualify leads and secure bookings before they go to a competitor.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-robot"></i>
+                    <h3>Autonomous Receptionist</h3>
+                    <p>A natural voice assistant integrated into your phone line to handle support, answer FAQs, and book appointments 24/7.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="growth-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Additional Growth Solutions</h2>
+                <p>Advanced operational tools to dominate your local market.</p>
+            </div>
+            <div class="growth-grid">
+                <div class="growth-item">
+                    <div class="growth-icon"><i class="fas fa-star fa-2x"></i></div>
+                    <div>
+                        <h4>Reputation Management</h4>
+                        <p>Automating review generation via text and email to effortlessly boost your Google rankings and local credibility.</p>
+                    </div>
+                </div>
+                <div class="growth-item">
+                    <div class="growth-icon"><i class="fas fa-share-nodes fa-2x"></i></div>
+                    <div>
+                        <h4>Social Media Planner</h4>
+                        <p>A unified dashboard to design, schedule, and automate your social media presence across all major channels.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="math-box">
+                <div style="flex: 1.5;">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 20px;">The Financial Math</h2>
+                    <p>Missing just 5 calls a week costs the average SMB thousands in lost lifetime value. MG Agentic AI captures that lost revenue entirely, paying for itself dozens of times over.</p>
+                </div>
+                <div class="math-visual" style="flex: 1; background: rgba(0,0,0,0.3); padding: 40px; border-radius: 20px; text-align: center; border: 1px solid rgba(255,255,255,0.1);">
+                    <span class="label">Revenue Leak</span>
+                    <span class="stat">$240,000+</span>
+                    <p>Recoverable Yearly Revenue</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Ready to Scale?</h2>
+                <p>Claim your free AI Audit and discover exactly where your business is losing revenue.</p>
+            </div>
+            <div class="contact-wrapper">
+                <form id="ai-form">
+                    <input type="hidden" name="access_key" value="enter_access_key_here">
+                    <input type="hidden" name="subject" value="New AI Audit Lead - MG Agentic AI">
+                    <input type="checkbox" name="botcheck" style="display: none;">
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Business Name</label>
+                            <input type="text" name="business_name" placeholder="Acme Corp" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Owner Name</label>
+                            <input type="text" name="name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" name="email" placeholder="john@acme.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" name="phone" placeholder="(555) 000-0000" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Biggest Operational Bottleneck?</label>
+                            <select name="bottleneck">
+                                <option>Missing inbound calls</option>
+                                <option>Slow lead follow-up</option>
+                                <option>Low Google review count</option>
+                                <option>Manual appointment booking</option>
+                                <option>Create a website</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <button type="submit" id="submit-btn" class="btn btn-primary" style="width: 100%;">Claim My Free AI Audit</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <a href="#" class="logo">MG <span>AGENTIC AI</span></a>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+            <p style="color: #4a5568; font-size: 0.9rem;">&copy; 2024 MG Agentic AI. Proprietary AI Solutions for Mid-Market Scaling.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Form Logic
+        const contactForm = document.getElementById('ai-form');
+        const submitBtn = document.getElementById('submit-btn');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            submitBtn.innerText = "Analyzing Your Business...";
+            submitBtn.disabled = true;
+
+            const formData = new FormData(contactForm);
+            const object = Object.fromEntries(formData);
+            const json = JSON.stringify(object);
+
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: json
+            })
+            .then(async (response) => {
+                if (response.status == 200) {
+                    alert('Thank you for requesting an AI Audit. Our team will analyze your business and reach out within 24 hours.');
+                    contactForm.reset();
+                } else {
+                    alert('Submission failed. Please try again or email us directly.');
+                }
+            })
+            .catch(error => {
+                alert('Connection error. Please try again.');
+            })
+            .then(() => {
+                submitBtn.innerText = "Claim My Free AI Audit";
+                submitBtn.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html>
