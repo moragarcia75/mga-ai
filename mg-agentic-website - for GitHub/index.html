@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MG Agentic AI | Scale Your Business with Autonomous AI Systems</title>
     <meta name="description" content="Stop missing calls and losing revenue. MG Agentic AI builds autonomous AI systems that capture leads, book calendars, and manage your online reputation 24/7.">
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2=family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
@@ -19,6 +19,7 @@
             --primary: #00f2ff;
             --primary-dark: #008f96;
             --accent: #3b82f6;
+            --danger: #ff4d4d;
             --text-main: #e2e8f0;
             --text-dim: #94a3b8;
             --white: #ffffff;
@@ -73,10 +74,206 @@
         .growth-item { display: flex; gap: 20px; align-items: flex-start; }
         .growth-icon { background: rgba(0, 242, 255, 0.1); padding: 15px; border-radius: 12px; color: var(--primary); }
 
-        /* --- Math Box --- */
-        .math-box { background: linear-gradient(135deg, var(--bg-card) 0%, #1a1f2e 100%); border-radius: 24px; padding: 60px; border: 1px solid var(--accent); display: flex; align-items: center; gap: 50px; }
-        .math-visual .stat { font-size: 3.5rem; font-weight: 800; color: #ff4d4d; display: block; }
-        .math-visual .label { color: var(--text-dim); text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; }
+        /* --- Interactive Missed Call Lost Revenue Calculator --- */
+        .calculator-box {
+            background: linear-gradient(135deg, var(--bg-card) 0%, #1a1f2e 100%);
+            border-radius: 24px;
+            padding: 50px;
+            border: 1px solid var(--accent);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 45px;
+            align-items: center;
+        }
+        .calc-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 242, 255, 0.1);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+        .calc-controls h2 {
+            font-size: 2.3rem;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+        .calc-controls > p {
+            color: var(--text-dim);
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+        .calc-input-group {
+            margin-bottom: 26px;
+        }
+        .calc-input-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .calc-input-header label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+        .calc-number-wrap {
+            display: flex;
+            align-items: center;
+            background: #0a0e17;
+            border: 1px solid #2d3748;
+            border-radius: 8px;
+            padding: 6px 12px;
+            transition: var(--transition);
+        }
+        .calc-number-wrap:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(0, 242, 255, 0.15);
+        }
+        .calc-number-wrap span {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+        .calc-number-wrap input[type="number"] {
+            background: transparent;
+            border: none;
+            color: var(--white);
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 1rem;
+            width: 85px;
+            text-align: right;
+            outline: none;
+            -moz-appearance: textfield;
+        }
+        .calc-number-wrap input[type="number"]::-webkit-outer-spin-button,
+        .calc-number-wrap input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="range"].calc-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: #0a0e17;
+            border-radius: 5px;
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="range"].calc-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(0, 242, 255, 0.6);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].calc-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type="range"].calc-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border: none;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(0, 242, 255, 0.6);
+        }
+        .calc-hint {
+            font-size: 0.82rem;
+            color: var(--text-dim);
+            margin-top: 6px;
+        }
+
+        /* Calculator Results Panel */
+        .calc-results {
+            background: rgba(10, 14, 23, 0.75);
+            padding: 36px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 77, 77, 0.35);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .calc-results::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--danger), #ff9900);
+        }
+        .calc-results .label {
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .calc-results .annual-stat {
+            font-size: 3.4rem;
+            font-weight: 800;
+            color: var(--danger);
+            display: block;
+            line-height: 1.1;
+            margin-bottom: 6px;
+            text-shadow: 0 0 25px rgba(255, 77, 77, 0.25);
+        }
+        .calc-results .sub-note {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+        }
+        .calc-breakdown {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .breakdown-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 14px;
+        }
+        .breakdown-card span {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        .breakdown-card strong {
+            font-size: 1.35rem;
+            color: var(--white);
+            font-weight: 700;
+        }
+        .calc-insight {
+            background: rgba(0, 242, 255, 0.06);
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 0.88rem;
+            color: var(--text-main);
+            margin-bottom: 24px;
+        }
+        .calc-insight strong {
+            color: var(--primary);
+        }
 
         /* --- Form --- */
         .contact-wrapper { max-width: 850px; margin: 0 auto; background: var(--bg-card); padding: 50px; border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.05); }
@@ -93,13 +290,14 @@
 
         @media (max-width: 992px) {
             .hero h1 { font-size: 3rem; }
-            .math-box { flex-direction: column; text-align: center; }
+            .calculator-box { grid-template-columns: 1fr; padding: 35px 25px; }
             .growth-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 768px) {
             .form-grid { grid-template-columns: 1fr; }
             .full-width { grid-column: span 1; }
             .nav-links { display: none; }
+            .calc-results .annual-stat { font-size: 2.6rem; }
         }
     </style>
 </head>
@@ -112,6 +310,7 @@
                 <li><a href="#home">Home</a></li>
                 <li><a href="#core-three">The Core Three</a></li>
                 <li><a href="#services">Growth Solutions</a></li>
+                <li><a href="#calculator">Revenue Calculator</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
             <a href="#contact" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">Book AI Audit</a>
@@ -124,7 +323,7 @@
             <p>We build autonomous AI systems for small and midsize businesses that capture leads, book calendars, and manage your online reputation 24/7.</p>
             <div class="hero-btns">
                 <a href="#contact" class="btn btn-primary">Get Your Free AI Audit</a>
-                <a href="#core-three" class="btn btn-secondary">Explore Solutions</a>
+                <a href="#calculator" class="btn btn-secondary">Calculate Lost Revenue</a>
             </div>
         </div>
     </section>
@@ -180,17 +379,76 @@
         </div>
     </section>
 
-    <section>
+    <!-- Missed Call Lost Revenue Calculator Section -->
+    <section id="calculator">
         <div class="container">
-            <div class="math-box">
-                <div style="flex: 1.5;">
-                    <h2 style="font-size: 2.5rem; margin-bottom: 20px;">The Financial Math</h2>
-                    <p>Missing just 5 calls a week costs the average SMB thousands in lost lifetime value. MG Agentic AI captures that lost revenue entirely, paying for itself dozens of times over.</p>
+            <div class="calculator-box">
+                <div class="calc-controls">
+                    <div class="calc-badge"><i class="fas fa-calculator"></i> Missed Call Lost Revenue Calculator</div>
+                    <h2>How Much Are Missed Calls Costing You?</h2>
+                    <p>85% of callers who reach voicemail won't leave a message—they call your competitor next. Adjust your numbers below to see your true revenue leak.</p>
+
+                    <!-- Input 1: Missed Calls Per Week -->
+                    <div class="calc-input-group">
+                        <div class="calc-input-header">
+                            <label for="missed-calls-num">Average Missed Calls / Week</label>
+                            <div class="calc-number-wrap">
+                                <input type="number" id="missed-calls-num" min="1" max="500" value="10">
+                                <span style="margin-left: 6px; font-size: 0.8rem; color: var(--text-dim);">calls</span>
+                            </div>
+                        </div>
+                        <input type="range" id="missed-calls-range" class="calc-slider" min="1" max="100" value="10">
+                    </div>
+
+                    <!-- Input 2: Average Price Per Job -->
+                    <div class="calc-input-group">
+                        <div class="calc-input-header">
+                            <label for="job-price-num">Average Price Per Job</label>
+                            <div class="calc-number-wrap">
+                                <span style="margin-right: 4px;">$</span>
+                                <input type="number" id="job-price-num" min="10" max="50000" step="10" value="450">
+                            </div>
+                        </div>
+                        <input type="range" id="job-price-range" class="calc-slider" min="50" max="5000" step="25" value="450">
+                    </div>
+
+                    <!-- Input 3: Lead-to-Job Close Rate -->
+                    <div class="calc-input-group" style="margin-bottom: 0;">
+                        <div class="calc-input-header">
+                            <label for="close-rate-num">Estimated Lead-to-Job Close Rate</label>
+                            <div class="calc-number-wrap">
+                                <input type="number" id="close-rate-num" min="5" max="100" value="35">
+                                <span style="margin-left: 4px;">%</span>
+                            </div>
+                        </div>
+                        <input type="range" id="close-rate-range" class="calc-slider" min="5" max="100" step="5" value="35">
+                        <p class="calc-hint">Industry average for inbound phone leads is 30%–45%.</p>
+                    </div>
                 </div>
-                <div class="math-visual" style="flex: 1; background: rgba(0,0,0,0.3); padding: 40px; border-radius: 20px; text-align: center; border: 1px solid rgba(255,255,255,0.1);">
-                    <span class="label">Revenue Leak</span>
-                    <span class="stat">$240,000+</span>
-                    <p>Recoverable Yearly Revenue</p>
+
+                <!-- Right Side: Real-Time Results -->
+                <div class="calc-results">
+                    <span class="label">Estimated Annual Revenue Lost</span>
+                    <span class="annual-stat" id="annual-loss">$81,900</span>
+                    <p class="sub-note" id="lost-jobs-summary">That's roughly <strong>15 booked jobs</strong> slipping away every month.</p>
+
+                    <div class="calc-breakdown">
+                        <div class="breakdown-card">
+                            <span>Weekly Loss</span>
+                            <strong id="weekly-loss">$1,575</strong>
+                        </div>
+                        <div class="breakdown-card">
+                            <span>Monthly Loss</span>
+                            <strong id="monthly-loss">$6,825</strong>
+                        </div>
+                    </div>
+
+                    <div class="calc-insight">
+                        <i class="fas fa-bolt" style="color: var(--primary); margin-right: 6px;"></i>
+                        Our Autonomous Receptionist answers in <strong>under 2 seconds</strong>, 24/7—recovering up to <strong>100%</strong> of this lost pipeline.
+                    </div>
+
+                    <a href="#contact" id="recover-cta" class="btn btn-primary" style="width: 100%;">Stop Losing <span id="cta-loss-amount">$81,900</span>/Yr — Book AI Audit</a>
                 </div>
             </div>
         </div>
@@ -206,6 +464,7 @@
                 <form id="ai-form">
                     <input type="hidden" name="access_key" value="enter_access_key_here">
                     <input type="hidden" name="subject" value="New AI Audit Lead - MG Agentic AI">
+                    <input type="hidden" name="estimated_annual_loss" id="hidden-loss-field" value="$81,900/yr (10 missed calls/wk @ $450/job, 35% close rate)">
                     <input type="checkbox" name="botcheck" style="display: none;">
 
                     <div class="form-grid">
@@ -227,7 +486,7 @@
                         </div>
                         <div class="form-group full-width">
                             <label>Biggest Operational Bottleneck?</label>
-                            <select name="bottleneck">
+                            <select name="bottleneck" id="bottleneck-select">
                                 <option>Missing inbound calls</option>
                                 <option>Slow lead follow-up</option>
                                 <option>Low Google review count</option>
@@ -257,7 +516,79 @@
     </footer>
 
     <script>
-        // Form Logic
+        // --- Missed Call Lost Revenue Calculator Logic ---
+        const missedCallsNum = document.getElementById('missed-calls-num');
+        const missedCallsRange = document.getElementById('missed-calls-range');
+        const jobPriceNum = document.getElementById('job-price-num');
+        const jobPriceRange = document.getElementById('job-price-range');
+        const closeRateNum = document.getElementById('close-rate-num');
+        const closeRateRange = document.getElementById('close-rate-range');
+
+        const weeklyLossEl = document.getElementById('weekly-loss');
+        const monthlyLossEl = document.getElementById('monthly-loss');
+        const annualLossEl = document.getElementById('annual-loss');
+        const ctaLossEl = document.getElementById('cta-loss-amount');
+        const lostJobsSummaryEl = document.getElementById('lost-jobs-summary');
+        const hiddenLossField = document.getElementById('hidden-loss-field');
+        const recoverCta = document.getElementById('recover-cta');
+        const bottleneckSelect = document.getElementById('bottleneck-select');
+
+        const currencyFormatter = new Intl.NumberFormat('en-US', {
+            style: 'currency',
+            currency: 'USD',
+            maximumFractionDigits: 0
+        });
+
+        function updateCalculator() {
+            const callsPerWeek = Math.max(0, parseFloat(missedCallsNum.value) || 0);
+            const avgJobPrice = Math.max(0, parseFloat(jobPriceNum.value) || 0);
+            const closeRate = Math.min(100, Math.max(0, parseFloat(closeRateNum.value) || 0)) / 100;
+
+            const weeklyLoss = callsPerWeek * avgJobPrice * closeRate;
+            const monthlyLoss = weeklyLoss * 4.333;
+            const annualLoss = weeklyLoss * 52;
+            const lostJobsPerMonth = Math.round(callsPerWeek * closeRate * 4.333);
+
+            const formattedWeekly = currencyFormatter.format(weeklyLoss);
+            const formattedMonthly = currencyFormatter.format(monthlyLoss);
+            const formattedAnnual = currencyFormatter.format(annualLoss);
+
+            weeklyLossEl.textContent = formattedWeekly;
+            monthlyLossEl.textContent = formattedMonthly;
+            annualLossEl.textContent = formattedAnnual;
+            ctaLossEl.textContent = formattedAnnual;
+
+            lostJobsSummaryEl.innerHTML = `That's roughly <strong>${lostJobsPerMonth} booked ${lostJobsPerMonth === 1 ? 'job' : 'jobs'}</strong> slipping away every month.`;
+
+            // Pass calculated audit metrics into the lead form
+            hiddenLossField.value = `${formattedAnnual}/yr (${callsPerWeek} missed calls/wk @ $${avgJobPrice}/job, ${Math.round(closeRate * 100)}% close rate)`;
+        }
+
+        // Sync number inputs and range sliders
+        function bindInputs(numInput, rangeInput) {
+            numInput.addEventListener('input', () => {
+                rangeInput.value = numInput.value;
+                updateCalculator();
+            });
+            rangeInput.addEventListener('input', () => {
+                numInput.value = rangeInput.value;
+                updateCalculator();
+            });
+        }
+
+        bindInputs(missedCallsNum, missedCallsRange);
+        bindInputs(jobPriceNum, jobPriceRange);
+        bindInputs(closeRateNum, closeRateRange);
+
+        // Pre-select "Missing inbound calls" when clicking the calculator CTA
+        recoverCta.addEventListener('click', () => {
+            bottleneckSelect.value = 'Missing inbound calls';
+        });
+
+        // Initial calculation on load
+        updateCalculator();
+
+        // --- Form Logic ---
         const contactForm = document.getElementById('ai-form');
         const submitBtn = document.getElementById('submit-btn');
 
@@ -279,6 +610,7 @@
                 if (response.status == 200) {
                     alert('Thank you for requesting an AI Audit. Our team will analyze your business and reach out within 24 hours.');
                     contactForm.reset();
+                    updateCalculator();
                 } else {
                     alert('Submission failed. Please try again or email us directly.');
                 }
